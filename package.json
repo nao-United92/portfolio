@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build:css": "npx tailwindcss -i ./input.css -o ./style.css"
+    "build:css": "npx tailwindcss -i ./input.css -o ./style.css",
+    "vercel-build": "npm run build:css"
   },
   "keywords": [],
   "author": "",
