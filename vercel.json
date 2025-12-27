@@ -1,11 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/works", "destination": "/works.html" },
-    { "source": "/works/:path", "destination": "/works-detail.html" },
-    { "source": "/blog", "destination": "/blog.html" },
-    { "source": "/blog/:path", "destination": "/blog-post.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/contact", "destination": "/contact.html" }
-  ]
+  "version": 2,
+  "public": true,
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/(.*)", "destination": "/$1" }]
 }
