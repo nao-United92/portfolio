@@ -2044,12 +2044,31 @@ body {
 
 /* Mobile Menu */
 #mobile-menu {
-  transform: translateX(-100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent black overlay */
+  transform: translateY(-100%);
   transition: transform 0.3s ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 55; /* Ensure it's above other content but below header's z-index (z-60) */
+  pointer-events: none; /* Allow clicks to pass through the overlay background by default */
 }
 
 #mobile-menu.open {
-  transform: translateX(0);
+  transform: translateY(0);
+  z-index: 9999; /* Ensure it's absolutely on top of everything */
+  pointer-events: auto; /* Enable pointer events for the entire drawer when open */
+}
+
+#mobile-menu nav {
+  /* No explicit background here; it will blend with the #mobile-menu overlay */
+  /* Removed padding, border-radius, box-shadow to achieve "menu name only highlighted" */
+  pointer-events: auto; /* Enable pointer events for menu items */
 }
 
 /* Blog Card Styles */

@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => { // Make DOMContentLoaded async
+
   // Function to load header
   async function loadHeader() {
     try {
@@ -13,8 +14,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Load header and footer when DOM is ready
-  loadHeader();
+  // Function to load mobile menu
+  async function loadMobileMenu() {
+    try {
+      const response = await fetch('mobile-menu.html');
+      const mobileMenuHtml = await response.text();
+      const mobileMenuPlaceholder = document.getElementById('mobile-menu-placeholder');
+      if (mobileMenuPlaceholder) {
+        mobileMenuPlaceholder.innerHTML = mobileMenuHtml;
+      }
+    } catch (error) {
+      console.error('Error loading mobile menu:', error);
+    }
+  }
+
+  // Load header and mobile menu when DOM is ready
+  await Promise.all([loadHeader(), loadMobileMenu()]); // Wait for both to load
+
+  // --- Mobile Menu Logic (now runs after both are loaded) ---
+  const openMenuBtn = document.getElementById('open-menu-btn'); // New ID for button in header
+  const closeMenuBtn = document.getElementById('close-menu-btn'); // New ID for button in mobile menu
+  const mobileMenu = document.getElementById('mobile-menu');
+  
+  if (openMenuBtn && mobileMenu) {
+    openMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('open'); // Just add open class
+    });
+  }
+
+  if (closeMenuBtn && mobileMenu) {
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('open'); // Just remove open class
+    });
+
+    const mobileMenuLinks = mobileMenu.querySelectorAll('.mobile-menu-link');
+    mobileMenuLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open'); // Close menu when a link is clicked
+      });
+    });
+  }
 
   const introScreen = document.getElementById('intro-screen');
   const magicBookIcon = document.getElementById('magic-book-icon');
@@ -69,19 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     appearOnScroll.observe(fader);
   });
 
-  const menuBtn = document.getElementById('menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
-  if (menuBtn) {
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-    });
-    mobileMenuLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-      });
-    });
-  }
+
 
   const scrollToTopBtn = document.getElementById('scrollToTopBtn');
   if (scrollToTopBtn) {

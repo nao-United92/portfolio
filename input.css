@@ -1,3 +1,257 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  /* General Body Styles */
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* Intro Screen Animation */
+  #intro-screen.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+  }
+
+  #intro-screen.hide {
+    display: none;
+  }
+
+  @keyframes book-open {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.5) rotate(15deg);
+    }
+    100% {
+      transform: scale(5) rotate(0deg);
+      opacity: 0;
+    }
+  }
+
+  .animate-book-open {
+    animation: book-open 0.5s forwards;
+  }
+
+  /* Main Content Visibility */
+  #main-content.hidden {
+    display: none;
+    opacity: 0;
+  }
+
+  #main-content.show {
+    display: block;
+    opacity: 1;
+    transition: opacity 0.5s ease-in;
+  }
+
+  /* Fade-in Animation for Sections */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .fade-in.appear {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile Menu */
+  #mobile-menu {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  #mobile-menu.open {
+    transform: translateX(0);
+  }
+
+  /* Blog Card Styles */
+  .blog-card:hover {
+    text-decoration: none; /* Remove underline from links */
+    color: inherit; /* Inherit text color */
+    box-shadow: 0 0 20px rgba(117, 207, 255, 0.5),
+      0 0 20px rgba(242, 153, 255, 0.5); /* Add subtle glow */
+  }
+
+  /* Blog Content Styles (for blog.html) */
+  .blog-content h1,
+  .blog-content h2,
+  .blog-content h3 {
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .blog-content p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+
+  .blog-content ul {
+    list-style-type: disc;
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .blog-content blockquote {
+    border-left: 4px solid #4a5568; /* gray-600 */
+    padding-left: 1rem;
+    margin-left: 0;
+    font-style: italic;
+    color: #a0aec0; /* gray-400 */
+  }
+
+  .blog-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem; /* rounded-lg */
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Pagination Styles */
+  .pagination-btn.active {
+    background-color: #3b82f6; /* bg-blue-500 */
+    color: white;
+  }
+
+  /* Works Section Card Hover Effect */
+  .grid > div {
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+  }
+
+  .grid > div::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 10px; /* Match parent border-radius */
+    padding: 2px; /* Border thickness */
+    background: linear-gradient(90.07deg, #75cfff -22.24%, #f299ff 122.91%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .grid > div:hover::before {
+    opacity: 1;
+  }
+
+  .grid > a:hover {
+    transform: scale(1.05); /* Keep existing scale effect */
+    box-shadow: 0 0 20px rgba(117, 207, 255, 0.5),
+      0 0 20px rgba(242, 153, 255, 0.5); /* Add subtle glow */
+  }
+
+  .blog-card-hover-bg {
+    background: linear-gradient(to right, #75cfff, #f299ff) !important;
+  }
+
+  /* Navigation Cards Section Styles */
+  .navigation-cards-section {
+    padding: 4rem 1rem;
+    text-align: center;
+    background-color: #1a202c; /* dark background */
+    color: #e2e8f0; /* light text */
+  }
+
+  @media (min-width: 768px) {
+    /* Adjust padding for medium screens and up */
+    .navigation-cards-section {
+      padding: 4rem 2rem; /* Example: 2rem on medium screens */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    /* Adjust padding for large screens and up */
+    .navigation-cards-section {
+      padding: 4rem 4rem; /* Example: 4rem on large screens */
+    }
+  }
+
+  .nav-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .nav-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .nav-card-item {
+    background-color: #2d3748; /* gray-800 */
+    border-radius: 10px;
+    padding: 2rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+    overflow: hidden; /* Ensures the pseudo-element doesn't overflow */
+  }
+
+  .nav-card-item h3 {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: #90cdf4; /* blue-300 */
+  }
+
+  .nav-card-item p {
+    font-size: 1rem;
+    color: #cbd5e0; /* gray-300 */
+  }
+
+  /* Hover effect for navigation cards, similar to Works section */
+  .nav-card-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 10px; /* Match parent border-radius */
+    padding: 2px; /* Border thickness */
+    background: linear-gradient(90.07deg, #75cfff -22.24%, #f299ff 122.91%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-card-item:hover::before {
+    opacity: 1;
+  }
+
+  .nav-card-item:hover {
+    transform: scale(1.05); /* Keep existing scale effect */
+    box-shadow: 0 0 20px rgba(117, 207, 255, 0.5),
+      0 0 20px rgba(242, 153, 255, 0.5); /* Add subtle glow */
+  }
+}
