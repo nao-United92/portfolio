@@ -168,13 +168,15 @@
     color: #e2e8f0; /* light text */
   }
 
-  @media (min-width: 768px) { /* Adjust padding for medium screens and up */
+  @media (min-width: 768px) {
+    /* Adjust padding for medium screens and up */
     .navigation-cards-section {
       padding: 4rem 2rem; /* Example: 2rem on medium screens */
     }
   }
 
-  @media (min-width: 1024px) { /* Adjust padding for large screens and up */
+  @media (min-width: 1024px) {
+    /* Adjust padding for large screens and up */
     .navigation-cards-section {
       padding: 4rem 4rem; /* Example: 4rem on large screens */
     }
